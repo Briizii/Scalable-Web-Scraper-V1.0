@@ -464,6 +464,266 @@ Task 3.1 — Read `docs/data_sources.md` Sections 2-5 before manual source resea
 
 ---
 
+### Session 6 — 2026-06-22
+
+**Session goal:**
+Complete the Phase 3 research prerequisite by reviewing the source evaluation rules before any website inspection or scraper coding.
+
+**Tasks attempted:**
+- [x] Task 3.1 — Read `docs/data_sources.md` Sections 2-5.
+
+**Tasks completed:**
+- [x] Task 3.1 — Reviewed the source evaluation criteria, scraper type classification, ethical checks, and data field checklist.
+
+**Tasks not completed / carried over:**
+- [ ] Task 3.2 — Manually inspect Glints and record findings in `docs/data_sources.md`.
+
+**Files created:**
+- None.
+
+**Files modified:**
+- `docs/tasks.md` — Checked Task 3.1 and marked Phase 3 as in progress.
+- `docs/session_log.md` — Added this session entry and updated the current next step.
+
+**Main changes:**
+Confirmed the Phase 3 gate rules before source research: prioritize Type A static HTML and Type B public JSON/API sources, skip sources requiring login or CAPTCHA/anti-bot bypass, verify ethical checks before implementation, and record field availability from search results and detail pages.
+
+**Issues or blockers:**
+- Website-specific research has not started yet.
+- No source is approved for scraper implementation yet.
+
+**Decisions made:**
+- Keep scraper implementation paused until source research records at least one implementation-ready source, with the project target still requiring at least two approved sources before proceeding beyond Phase 3.
+
+**Testing performed:**
+- Re-read `docs/data_sources.md` Sections 2-5.
+- Checked `docs/tasks.md` to confirm Task 3.2 is now the next unchecked task.
+
+**Code quality notes:**
+- No Python code was changed.
+
+**Dependency / version notes:**
+- No dependency changes.
+
+**Next recommended step:**
+Task 3.2 — Manually inspect Glints (`glints.com/id`) for public access, static HTML/API availability, anti-bot behavior, pagination, visible fields, and ethical constraints.
+
+---
+
+### Session 7 — 2026-06-22
+
+**Session goal:**
+Continue Task 3.2 by manually researching Glints enough to determine whether it is ready for scraper implementation.
+
+**Tasks attempted:**
+- [ ] Task 3.2 — Manually inspect Glints (`glints.com/id`).
+
+**Tasks completed:**
+- None. Task 3.2 remains unchecked because the Network/XHR/API portion could not be confirmed.
+
+**Tasks not completed / carried over:**
+- [ ] Task 3.2 — Complete browser DevTools Network/XHR inspection for Glints or decide to defer/exclude Glints based on the observed firewall behavior.
+
+**Files created:**
+- None.
+
+**Files modified:**
+- `docs/data_sources.md` — Added partial Glints research findings, field availability, robots.txt notes, and implementation-readiness status.
+- `docs/tasks.md` — Added a note under Task 3.2 explaining why it remains unchecked.
+- `docs/session_log.md` — Added this session entry and updated the current next step.
+
+**Main changes:**
+Glints public listing pages were reviewed without logging in. Browser-visible pages exposed job cards with title, company, location, salary, job type, job URL, education, and skill tags. A Surabaya location page exists. A direct scripted request to the Data Analyst listing page returned a "Glints - Firewall" page, and browser Network/XHR inspection could not be completed because the browser automation bridge failed to initialize in this environment.
+
+**Issues or blockers:**
+- Direct scripted access to Glints triggered a firewall response.
+- Network/XHR/API behavior is not verified.
+- Glints is not approved for scraper implementation yet.
+
+**Decisions made:**
+- Do not build a Glints scraper from the current evidence.
+- Treat Glints as partially researched and blocked pending a proper browser DevTools/XHR check or a decision to skip it for Version 1.
+
+**Testing performed:**
+- Opened `https://glints.com/id` and public Glints listing pages through browser/web fetch.
+- Checked `https://glints.com/id/find-jobs/loker-data-analyst`.
+- Checked `https://glints.com/id/job-location/indonesia/jawa-timur/surabaya`.
+- Fetched `https://glints.com/robots.txt`; confirmed `*/opportunities/jobs/explore?*`, `/api/glintsTracking/*`, and `/api/gt/*` are disallowed.
+- Tried direct PowerShell fetch of the Data Analyst page; result was a Glints Firewall response.
+
+**Code quality notes:**
+- No Python code was changed.
+
+**Dependency / version notes:**
+- No dependency changes.
+
+**Next recommended step:**
+Task 3.2 — Finish Glints Network/XHR inspection manually in a normal browser DevTools session, or decide to defer Glints and move to Task 3.3 JobStreet research if the firewall risk is unacceptable.
+
+---
+
+### Session 8 — 2026-06-22
+
+**Session goal:**
+Research JobStreet as a candidate Version 1 source after Glints remained blocked by incomplete XHR verification.
+
+**Tasks attempted:**
+- [x] Task 3.3 — Manually inspect JobStreet (`jobstreet.co.id`).
+
+**Tasks completed:**
+- [x] Task 3.3 — JobStreet search results were inspected and the source was excluded from Version 1 due anti-bot protection on direct scripted access.
+
+**Tasks not completed / carried over:**
+- [ ] Task 3.2 — Glints remains partially researched and not approved for implementation.
+- [ ] Task 3.4 — Kalibrr research has not started.
+
+**Files created:**
+- None.
+
+**Files modified:**
+- `docs/data_sources.md` — Added JobStreet research findings and marked JobStreet excluded in the final source table.
+- `docs/tasks.md` — Checked Task 3.3 and added a note explaining the exclusion reason.
+- `docs/session_log.md` — Added this session entry and updated the current next step.
+
+**Main changes:**
+JobStreet public search results were visible without login at `https://id.jobstreet.com/data-analyst-jobs/in-Surabaya-East-Java`. The visible result page included job title, company, location, work type, salary where available, date listed, job URL, snippets, and page-number pagination. Direct scripted access redirected from `www.jobstreet.co.id` to `id.jobstreet.com` and then returned a Cloudflare managed challenge / 403, so JobStreet was classified as Type E and excluded from Version 1.
+
+**Issues or blockers:**
+- JobStreet cannot be used as a Version 1 scraper source without interacting with anti-bot protection, which is out of scope and not allowed.
+- `robots.txt` could not be reviewed because direct access returned the Cloudflare challenge page.
+
+**Decisions made:**
+- Exclude JobStreet from Version 1.
+- Continue looking for at least two compliant sources before scraper implementation.
+
+**Testing performed:**
+- Opened the browser-visible JobStreet search result page.
+- Confirmed visible result fields and pagination from the fetched page content.
+- Tried direct PowerShell access; result was HTTP 308 redirect.
+- Tried `curl.exe -L`; result was redirect followed by Cloudflare managed challenge / 403.
+
+**Code quality notes:**
+- No Python code was changed.
+
+**Dependency / version notes:**
+- No dependency changes.
+
+**Next recommended step:**
+Task 3.4 — Manually inspect Kalibrr (`kalibrr.id`) and record findings in `docs/data_sources.md`.
+
+---
+
+### Session 9 — 2026-06-22
+
+**Session goal:**
+Research Kalibrr as a candidate Version 1 source and determine whether it can be scraped within the project boundaries.
+
+**Tasks attempted:**
+- [x] Task 3.4 — Manually inspect Kalibrr (`kalibrr.id`).
+
+**Tasks completed:**
+- [x] Task 3.4 — Kalibrr was researched and conditionally approved as a Type A static HTML source.
+
+**Tasks not completed / carried over:**
+- [ ] Task 3.2 — Glints remains partially researched and not approved for implementation.
+- [ ] Task 3.5 — Indeed Indonesia research has not started.
+
+**Files created:**
+- None.
+
+**Files modified:**
+- `docs/data_sources.md` — Added Kalibrr research findings and marked Kalibrr conditionally approved in the final source table.
+- `docs/tasks.md` — Checked Task 3.4 and added a note about the approval condition.
+- `docs/session_log.md` — Added this session entry and updated the current next step.
+
+**Main changes:**
+Kalibrr public listing and detail pages were visible without login, and direct scripted requests returned HTTP 200. Listing cards were available in returned HTML, and job detail pages exposed description, minimum qualifications, required skills, job level, category, education, office address, industry, and posted/application deadline timestamps. `robots.txt` only disallowed `/root` and `/candidate/profile`; job paths were not disallowed.
+
+**Issues or blockers:**
+- Kalibrr's Data Analyst and Surabaya tag/location pages can return broad or imperfect matches. For example, the Surabaya-filter test page returned visible non-data job titles despite saying it had Data Analyst results.
+- Kalibrr should not be treated as a source that perfectly filters by role/location. The cleaner must enforce target role and Surabaya filters strictly.
+
+**Decisions made:**
+- Mark Kalibrr as a Type A static HTML candidate approved with conditions.
+- Do not implement a scraper yet because Phase 3 still requires more source research and at least two approved sources before Phase 4.
+
+**Testing performed:**
+- Opened `https://www.kalibrr.id/`, `https://www.kalibrr.id/home/all-jobs`, `https://www.kalibrr.id/home/w/100-internship-or-ojt`, and `https://www.kalibrr.id/home/te/Data-Analyst`.
+- Opened a Kalibrr detail page for a public internship listing.
+- Checked direct scripted requests to listing pages; result: HTTP 200.
+- Fetched `https://www.kalibrr.id/robots.txt`; result only disallowed `/root` and `/candidate/profile`.
+- Checked `https://www.kalibrr.id/home/te/Data-Analyst/l/surabaya`; result: HTTP 200, but broad/imperfect role matches.
+
+**Code quality notes:**
+- No Python code was changed.
+
+**Dependency / version notes:**
+- No dependency changes.
+
+**Next recommended step:**
+Task 3.5 — Manually inspect Indeed Indonesia (`id.indeed.com`) and record findings in `docs/data_sources.md`.
+
+---
+
+### Session 10 — 2026-06-22
+
+**Session goal:**
+Create a clean stopping point before closing the IDE by reviewing documentation changes, confirming task status, and preparing the branch for commit and push.
+
+**Tasks attempted:**
+- [x] Stopping-point review — Review changes made during the Phase 3 source research session.
+- [x] Stopping-point review — Confirm `docs/tasks.md` task status and next task.
+- [x] Stopping-point review — Update `docs/session_log.md` with current status and next recommended step.
+
+**Tasks completed:**
+- [x] Reviewed the current working tree and confirmed only documentation files changed.
+- [x] Confirmed `docs/tasks.md` marks Task 3.1, Task 3.3, and Task 3.4 complete.
+- [x] Confirmed `docs/tasks.md` leaves Task 3.2 and Task 3.5 unchecked.
+- [x] Confirmed the next recommended task is Task 3.5 — manually inspect Indeed Indonesia.
+
+**Tasks not completed / carried over:**
+- [ ] Task 3.2 — Glints remains partially researched and not approved for implementation.
+- [ ] Task 3.5 — Indeed Indonesia research has not started.
+- [ ] Phase 4 scraper implementation remains blocked until at least two compliant sources are approved.
+
+**Files created:**
+- None.
+
+**Files modified:**
+- `docs/data_sources.md` — Contains updated Glints, JobStreet, and Kalibrr research findings and source-selection statuses.
+- `docs/tasks.md` — Contains updated Phase 3 task checkboxes and notes.
+- `docs/session_log.md` — Added this stopping-point entry and retained the next recommended step.
+
+**Main changes:**
+This stopping-point review confirmed the project is paused during Phase 3 source research. Kalibrr is the only conditionally approved source so far. JobStreet is excluded due anti-bot protection. Glints remains partially researched and not approved because Network/XHR verification is incomplete and direct scripted access hit a firewall.
+
+**Issues or blockers:**
+- At least one more compliant source is required before Phase 4 scraper implementation.
+- Glints needs manual DevTools/XHR follow-up or a decision to defer/exclude.
+- No scraper code should be written yet.
+
+**Decisions made:**
+- Keep the next task as Task 3.5 — Indeed Indonesia research.
+- Commit only the documentation changes from this source-research/stopping-point work.
+
+**Testing performed:**
+- Ran `git status -sb` to confirm the modified files.
+- Checked the current branch and GitHub remote.
+- Checked `docs/tasks.md` task statuses for Tasks 3.1 through 3.5.
+- Reviewed the latest `docs/session_log.md` content and current next-step section.
+
+**Code quality notes:**
+- No Python code was changed.
+- Documentation changes are scoped to source research and project state tracking.
+
+**Dependency / version notes:**
+- No dependency changes.
+
+**Next recommended step:**
+Task 3.5 — Manually inspect Indeed Indonesia (`id.indeed.com`) and record findings in `docs/data_sources.md`.
+
+---
+
 ## 6. Running Issues and Decisions
 
 This section tracks ongoing issues and key decisions that affect the whole project. Update it as decisions are made or issues are resolved.
@@ -489,7 +749,7 @@ This section tracks ongoing issues and key decisions that affect the whole proje
 | ID | Issue | Phase | Status | Resolution |
 |---|---|---|---|---|
 | I-001 | All website technical details are unverified | Phase 3 | 🔲 Open | Complete Phase 3 manual research to verify each source |
-| I-002 | No confirmed sources yet for Version 1 | Phase 3 | 🔲 Open | At least 2 sources must reach ✅ status before Phase 4 |
+| I-002 | Fewer than two approved sources for Version 1 | Phase 3 | 🔲 Open | Kalibrr is conditionally approved; at least one more compliant source is still needed before Phase 4 |
 
 ### Resolved Issues
 
@@ -501,10 +761,10 @@ This section tracks ongoing issues and key decisions that affect the whole proje
 
 This section always reflects the current recommended next action for the project.
 
-**Current status:** Documentation and local Python environment setup complete. No scraper code written yet.
+**Current status:** Documentation and local Python environment setup complete. Phase 3 source research has started. Kalibrr is conditionally approved, Glints is partially researched but not approved, and JobStreet is excluded from Version 1. No scraper code written yet.
 
 **Immediate next step:**
-Complete Phase 3 data source research before starting scraper implementation.
+Task 3.5 — Manually inspect Indeed Indonesia (`id.indeed.com`) and record findings in `docs/data_sources.md`.
 
 **Phase 3 reminder:**
 Do not skip Phase 3 (Data Source Research). Manual inspection of each candidate website must be completed and recorded in `data_sources.md` before any scraper code is written. At least two sources must be confirmed as ✅ before Phase 4 begins.

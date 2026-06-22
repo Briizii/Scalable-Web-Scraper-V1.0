@@ -103,20 +103,23 @@ Confirm all five documentation files exist and are complete before implementatio
 
 Complete manual research on candidate job websites before writing any scraper. Do not skip this phase.
 
-- [ ] **3.1** Read `docs/data_sources.md` Sections 2–5 (evaluation criteria, scraper types, ethical checks, field checklist).
+- [x] **3.1** Read `docs/data_sources.md` Sections 2–5 (evaluation criteria, scraper types, ethical checks, field checklist).
 - [ ] **3.2** Manually inspect **Glints** (`glints.com/id`):
   - Open a search for "data analyst Surabaya" without logging in.
   - Check View Page Source for job listing data.
   - Open DevTools → Network → XHR/Fetch — look for API calls returning JSON.
   - Fill in the Glints section in `data_sources.md`.
-- [ ] **3.3** Manually inspect **JobStreet** (`jobstreet.co.id`):
+  - Note: Partially researched on 2026-06-22. Browser-visible listing pages were public, but direct scripted access hit a Glints Firewall page and Network/XHR could not be confirmed in this session.
+- [x] **3.3** Manually inspect **JobStreet** (`jobstreet.co.id`):
   - Open a search for "data analyst Surabaya" without logging in.
   - Check View Page Source for job listing data.
   - Open DevTools → Network → XHR/Fetch — look for API calls returning JSON.
   - Fill in the JobStreet section in `data_sources.md`.
-- [ ] **3.4** Manually inspect **Kalibrr** (`kalibrr.id`):
+  - Note: Researched on 2026-06-22 and excluded from Version 1 because direct scripted access returned a Cloudflare managed challenge / 403.
+- [x] **3.4** Manually inspect **Kalibrr** (`kalibrr.id`):
   - Repeat the same inspection process.
   - Fill in the Kalibrr section in `data_sources.md`.
+  - Note: Researched on 2026-06-22 and conditionally approved as a Type A static HTML source. Role/location filters must be strict because Kalibrr tag/location pages can return broad matches.
 - [ ] **3.5** Manually inspect **Indeed Indonesia** (`id.indeed.com`):
   - Repeat the same inspection process.
   - Note: Indeed is known to block automated requests. Test a basic `requests` call first before investing further.
@@ -459,7 +462,7 @@ Update this table after completing each phase.
 |---|---|---|
 | 1 | Project Setup | ✅ Complete |
 | 2 | Documentation Setup | ✅ Complete |
-| 3 | Data Source Research | 🔲 Not started |
+| 3 | Data Source Research | 🔍 In progress |
 | 4 | First Scraper Implementation | 🔍 In progress |
 | 5 | Raw Data Export | 🔲 Not started |
 | 6 | Cleaning Pipeline | 🔲 Not started |

@@ -180,28 +180,28 @@ The following sections cover the most commonly used Indonesian and international
 | Website name | Glints |
 | Main URL | https://glints.com |
 | Indonesian URL | https://glints.com/id |
-| Example search URL | To be checked — likely contains keyword and location parameters |
-| Search keyword used | "data analyst" / "data science" / "magang" |
+| Example search URL | https://glints.com/id/find-jobs/loker-data-analyst; Surabaya location page: https://glints.com/id/job-location/indonesia/jawa-timur/surabaya |
+| Search keyword used | "data analyst" |
 | Location filter used | Surabaya |
-| Public access (no login needed) | To be checked |
-| Login required to view listings | To be checked |
-| Job data in View Page Source | To be checked |
-| XHR/API call found in Network tab | To be checked |
-| API endpoint (if found) | To be checked |
-| API returns JSON | To be checked |
-| Pagination type | To be checked (button-based or infinite scroll) |
-| Infinite scroll | To be checked |
-| CAPTCHA or blocking observed | To be checked |
-| Recommended scraper type | To be determined after research |
+| Public access (no login needed) | Confirmed for public listing/search pages |
+| Login required to view listings | No login observed for listing/search result pages; apply flow and account-only features not inspected |
+| Job data in View Page Source | Partially confirmed: browser-fetched HTML contained listing data; direct scripted fetch returned a Glints Firewall page |
+| XHR/API call found in Network tab | Not confirmed; browser network tooling was unavailable in this session |
+| API endpoint (if found) | Not confirmed |
+| API returns JSON | Not confirmed |
+| Pagination type | Not confirmed |
+| Infinite scroll | Not confirmed |
+| CAPTCHA or blocking observed | Glints Firewall observed for direct `Invoke-WebRequest` access; no CAPTCHA observed on browser-visible listing pages |
+| Recommended scraper type | Not ready for implementation. Potential Type A candidate from browser-visible HTML, but anti-bot/firewall behavior and XHR/API details need follow-up before approval |
 
 **Fields visible in search results:**
-- [ ] Job title
-- [ ] Company name
-- [ ] Location
-- [ ] Job type
-- [ ] Salary
+- [x] Job title
+- [x] Company name
+- [x] Location
+- [x] Job type
+- [x] Salary
 - [ ] Date posted
-- [ ] Job URL
+- [x] Job URL
 - [ ] Description snippet
 
 **Fields only on detail page:**
@@ -212,7 +212,11 @@ The following sections cover the most commonly used Indonesian and international
 **Notes:**
 Glints is one of the most popular platforms for internships in Indonesia. It may require login to see full job details. Check if job cards in search results are populated via static HTML or JavaScript. Check the Network tab for GraphQL or REST API calls — Glints has been observed to use API-based rendering in some regions.
 
-**Status:** 🔲 Not researched
+Observed on 2026-06-22: public listing pages loaded without login in the browser. The Data Analyst page showed listing cards with title, salary, job type, education, skills tags, company, location, and job URL. The Surabaya location page confirmed a Surabaya filter/location page exists. A Surabaya Data Analyst internship listing was visible on the Data Analyst page, but the page was not narrowed to both keyword and location in one confirmed URL.
+
+`robots.txt` allows general crawling but disallows `*/opportunities/jobs/explore?*`, `/api/glintsTracking/*`, and `/api/gt/*`. Avoid the disallowed explore-query path. Direct scripted access with PowerShell returned a "Glints - Firewall" page, so do not implement a Glints scraper until a normal browser DevTools Network/XHR inspection confirms a compliant, public, non-blocked path.
+
+**Status:** 🔍 Researched partially — not approved for implementation
 
 ---
 
@@ -222,29 +226,29 @@ Glints is one of the most popular platforms for internships in Indonesia. It may
 |---|---|
 | Website name | JobStreet |
 | Main URL | https://www.jobstreet.co.id |
-| Example search URL | To be checked — likely contains keyword and location in URL path or query params |
-| Search keyword used | "data analyst" / "data science" / "magang" |
+| Example search URL | https://id.jobstreet.com/data-analyst-jobs/in-Surabaya-East-Java |
+| Search keyword used | "data analyst" |
 | Location filter used | Surabaya |
-| Public access (no login needed) | To be checked |
-| Login required to view listings | To be checked |
-| Job data in View Page Source | To be checked |
-| XHR/API call found in Network tab | To be checked |
-| API endpoint (if found) | To be checked |
-| API returns JSON | To be checked |
-| Pagination type | To be checked (page number in URL or button-based) |
-| Infinite scroll | To be checked |
-| CAPTCHA or blocking observed | To be checked |
-| Recommended scraper type | To be determined after research |
+| Public access (no login needed) | Confirmed for browser-visible search result pages |
+| Login required to view listings | No login observed for search result pages |
+| Job data in View Page Source | Browser-fetched HTML contained listing data; direct scripted fetch did not reach content due Cloudflare challenge |
+| XHR/API call found in Network tab | Not checked after anti-bot challenge was observed |
+| API endpoint (if found) | Not checked |
+| API returns JSON | Not checked |
+| Pagination type | Page-number link in URL, e.g. `?page=2`, visible on the result page |
+| Infinite scroll | No; page-number pagination observed |
+| CAPTCHA or blocking observed | Yes. Direct scripted access redirected to `https://id.jobstreet.com/` and returned a Cloudflare managed challenge / 403 |
+| Recommended scraper type | Exclude from Version 1 because automated access hits anti-bot protection |
 
 **Fields visible in search results:**
-- [ ] Job title
-- [ ] Company name
-- [ ] Location
-- [ ] Job type
-- [ ] Salary
-- [ ] Date posted
-- [ ] Job URL
-- [ ] Description snippet
+- [x] Job title
+- [x] Company name
+- [x] Location
+- [x] Job type
+- [x] Salary
+- [x] Date posted
+- [x] Job URL
+- [x] Description snippet
 
 **Fields only on detail page:**
 - [ ] Skills / requirements
@@ -254,7 +258,11 @@ Glints is one of the most popular platforms for internships in Indonesia. It may
 **Notes:**
 JobStreet is one of the largest job platforms in Southeast Asia and has strong coverage of Indonesian internship roles. It was rebranded and redesigned after acquisition by SEEK — the current site structure may differ significantly from older references. Check the current URL pattern for Surabaya searches. Check whether the site now uses a Next.js or React frontend (which may mean job data loads via API, not static HTML).
 
-**Status:** 🔲 Not researched
+Observed on 2026-06-22: public search results loaded without login in browser-visible HTML at `https://id.jobstreet.com/data-analyst-jobs/in-Surabaya-East-Java`. The page showed job title, company, work type, location, salary where available, date listed, job URL, and snippets. Pagination links were visible, including page 2.
+
+Direct scripted access is not acceptable for Version 1: `https://www.jobstreet.co.id/data-analyst-jobs/in-Surabaya-East-Java` returned HTTP 308 to `https://id.jobstreet.com/`, then Cloudflare returned a managed challenge / 403. `robots.txt` could not be reviewed because the request also returned the Cloudflare challenge page. Do not bypass this.
+
+**Status:** ⛔ Excluded from Version 1 — anti-bot protection observed
 
 ---
 
@@ -264,39 +272,43 @@ JobStreet is one of the largest job platforms in Southeast Asia and has strong c
 |---|---|
 | Website name | Kalibrr |
 | Main URL | https://www.kalibrr.id |
-| Example search URL | To be checked |
-| Search keyword used | "data analyst" / "data science" / "internship" |
+| Example search URL | https://www.kalibrr.id/home/te/Data-Analyst; Surabaya-filter test URL: https://www.kalibrr.id/home/te/Data-Analyst/l/surabaya |
+| Search keyword used | "data analyst" |
 | Location filter used | Surabaya |
-| Public access (no login needed) | To be checked |
-| Login required to view listings | To be checked |
-| Job data in View Page Source | To be checked |
-| XHR/API call found in Network tab | To be checked |
-| API endpoint (if found) | To be checked |
-| API returns JSON | To be checked |
-| Pagination type | To be checked |
-| Infinite scroll | To be checked |
-| CAPTCHA or blocking observed | To be checked |
-| Recommended scraper type | To be determined after research |
+| Public access (no login needed) | Confirmed for listing and detail pages |
+| Login required to view listings | No login observed for listing or detail pages |
+| Job data in View Page Source | Confirmed: listing cards and detail pages are present in returned HTML |
+| XHR/API call found in Network tab | Not needed for Version 1 after static HTML was confirmed |
+| API endpoint (if found) | Not checked |
+| API returns JSON | Not checked |
+| Pagination type | Load-more style on broad listing pages; first page is available as static HTML |
+| Infinite scroll | No automatic infinite scroll observed in fetched HTML; "Load more jobs" control exists |
+| CAPTCHA or blocking observed | None observed; direct scripted requests returned HTTP 200 |
+| Recommended scraper type | Type A: `requests` + `BeautifulSoup`, with conservative page limits and careful role/location filtering |
 
 **Fields visible in search results:**
-- [ ] Job title
-- [ ] Company name
-- [ ] Location
-- [ ] Job type
-- [ ] Salary
-- [ ] Date posted
-- [ ] Job URL
-- [ ] Description snippet
+- [x] Job title
+- [x] Company name
+- [x] Location
+- [x] Job type
+- [x] Salary
+- [x] Date posted
+- [x] Job URL
+- [x] Description snippet
 
 **Fields only on detail page:**
-- [ ] Skills / requirements
-- [ ] Full description
-- [ ] Experience level
+- [x] Skills / requirements
+- [x] Full description
+- [x] Experience level
 
 **Notes:**
 Kalibrr is used by both Indonesian and regional companies for graduate and internship hiring. It may require login to view full job details or to apply. Verify whether the job listing cards on the search page are accessible without an account. The site may use a React or Angular frontend — check whether listings appear in the page source or are loaded via API.
 
-**Status:** 🔲 Not researched
+Observed on 2026-06-22: listing pages and job detail pages loaded without login and direct scripted requests returned HTTP 200. `robots.txt` only disallows `/root` and `/candidate/profile`; job listing and detail paths were not disallowed. The Data Analyst tag page returned listing cards with title, company, location, salary, job type, recruiter activity/date text, apply-before date, job level, snippets, and job URLs. Detail pages include full description, required skills, minimum qualifications, job level, category, education, office address, industry, and posted/application deadline timestamps.
+
+The Surabaya-filter test URL returned HTTP 200 but broad/imperfect results: page text said "3 results for Data Analyst", but visible titles included non-data roles such as "Digital Marketing Intern" and "Software Engineer". A Kalibrr scraper should therefore collect raw records conservatively and rely on the cleaning pipeline's `job_title` and `location` filters.
+
+**Status:** ⚠️ Approved with conditions — Type A static HTML candidate; role/location filtering must be strict
 
 ---
 
@@ -516,9 +528,9 @@ Update this table after completing manual research on each website. This table d
 
 | Website | Type | Public? | Anti-Bot? | Surabaya Filter? | Est. Listing Volume | Version 1 Status |
 |---|---|---|---|---|---|---|
-| Glints | To be checked | To be checked | To be checked | To be checked | Medium–High | 🔲 Pending research |
-| JobStreet | To be checked | To be checked | To be checked | To be checked | High | 🔲 Pending research |
-| Kalibrr | To be checked | To be checked | To be checked | To be checked | Medium | 🔲 Pending research |
+| Glints | Potential Type A; not approved | Yes for listing pages | Firewall observed on direct scripted fetch | Yes, location page exists | Medium–High | 🔍 Partially researched — needs XHR/firewall follow-up |
+| JobStreet | Type E | Yes for browser-visible pages | Cloudflare challenge observed on direct scripted fetch | Yes | High | ⛔ Excluded from Version 1 |
+| Kalibrr | Type A | Yes | None observed | Yes, but broad/imperfect | Low–Medium for target roles | ⚠️ Approved with conditions |
 | Indeed Indonesia | To be checked | To be checked | Likely | To be checked | Medium | 🔲 Pending research |
 | LinkedIn Jobs | To be checked | Likely No | Likely | To be checked | High | 🔲 Pending research — likely ⛔ |
 | Loker.id | To be checked | To be checked | To be checked | To be checked | Low–Medium | 🔲 Pending research |
